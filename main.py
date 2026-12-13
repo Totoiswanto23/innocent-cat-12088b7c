@@ -90,8 +90,10 @@ def draw_cat(d):
     # Forehead stripes.
     for x in (300, 345, 390):
         d.line(sc([(x, 285), (x, 335)]), fill=CAT_DARK, width=13 * S)
-    # Cream muzzle.
+    # Cream muzzle, with a blush that has never done anything wrong.
     d.ellipse(box(255, 455, 440, 590), fill=CREAM)
+    d.ellipse(box(212, 478, 272, 512), fill=(248, 178, 160))
+    d.ellipse(box(423, 478, 483, 512), fill=(248, 178, 160))
     # Closed, serene eyes.
     d.arc(box(225, 400, 315, 465), start=15, end=165, fill=INK, width=11 * S)
     d.arc(box(380, 400, 470, 465), start=15, end=165, fill=INK, width=11 * S)
@@ -109,6 +111,9 @@ def draw_cat(d):
     d.line(sc([(347, 595), (347, 720)]), fill=CAT_DARK, width=7 * S)
     # The halo, perfectly level. A little too level.
     d.ellipse(box(235, 150, 460, 215), outline=GOLD, width=17 * S)
+    for sx, sy in ((205, 150), (492, 138), (455, 225)):
+        d.line(sc([(sx - 16, sy), (sx + 16, sy)]), fill=GOLD, width=8 * S)
+        d.line(sc([(sx, sy - 16), (sx, sy + 16)]), fill=GOLD, width=8 * S)
 
 
 def draw_bowl(d):
